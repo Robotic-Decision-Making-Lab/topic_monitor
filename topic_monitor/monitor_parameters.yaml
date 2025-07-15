@@ -1,0 +1,25 @@
+topic_monitor:
+  endpoints:
+    type: string_array
+    read_only: true
+    description: The list of topics that the topic monitor will subscribe to.
+    default_value: []
+
+  endpoint_configs:
+    __map_endpoints:
+      message_type:
+        type: string
+        default_value: ""
+        read_only: true
+        description: The message type of the topic.
+        validation:
+          not_empty<>: null
+
+      timeout:
+        type: double
+        default_value: 0.5
+        read_only: true
+        description: >
+          The timeout for the endpoint. If the topic monitor does not
+          receive a message on this topic within this time, it will consider the
+          topic to be down.
